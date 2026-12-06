@@ -26,7 +26,7 @@ python manage.py runserver
 2. Pon su URL en `DRIVE_FOLDER_URL`.
 3. Opcional, más fiable: `GOOGLE_API_KEY` con la Drive API habilitada. Sin key se lee la vista pública embebida de la carpeta.
 
-El servidor recorre la carpeta (caché de 5 min), crea un espacio por cada archivo de audio y sirve el audio desde `/audio/<id>/`, guardándolo en `.cache/audio/` (necesario para que el navegador pueda analizar frecuencias sin bloqueos CORS).
+El servidor recorre la carpeta (caché de 5 min), crea un espacio por cada archivo de audio y sirve el audio desde `audio/<id>.<ext>`, guardándolo en `.cache/audio/` (necesario para que el navegador pueda analizar frecuencias sin bloqueos CORS).
 
 En el navegador, cada canción se analiza:
 
@@ -47,9 +47,23 @@ Variables `SOCIAL_*` en `.env`. Solo se muestran las que tengan URL; sin ninguna
 - **Frase "Un solo origen. Muchas caras." [propuesta]:** derivada de la frase de posicionamiento no aprobada.
 - `face_color`, descripción, portada, fechas y links por canción siguen en `null` en `data/songs.json`.
 
-## Producción
+## Producción (GitHub Pages)
 
-`DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY` real, `DJANGO_ALLOWED_HOSTS` con el dominio, y `python manage.py collectstatic` (sirve `staticfiles/` con tu servidor web o WhiteNoise).
+La web se publica como sitio estático: Django se ejecuta solo al construir.
+
+```bash
+python manage.py build    # genera dist/: index.html, static/ y audio/
+```
+
+El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) lo hace solo y publica `dist/` en GitHub Pages en cada push a `main`, cada día a las 06:00 UTC (para recoger canciones nuevas de Drive) y a mano desde **Actions → Desplegar en GitHub Pages → Run workflow**.
+
+Configuración, una sola vez, en el repositorio de GitHub:
+
+1. **Settings → Pages → Source:** *GitHub Actions*.
+2. **Settings → Secrets and variables → Actions → Secrets:** `DRIVE_FOLDER_URL` y, si la usas, `GOOGLE_API_KEY`.
+3. **Mismo sitio → Variables:** las redes que quieras mostrar (`SOCIAL_SPOTIFY`, `SOCIAL_INSTAGRAM`, …) y opcionalmente `RUBIQ_LOGO`.
+
+Si Drive falla o la carpeta está vacía, la construcción se detiene y se mantiene publicada la versión anterior.
 
 ## Licencia
 

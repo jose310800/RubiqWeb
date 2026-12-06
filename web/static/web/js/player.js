@@ -129,7 +129,7 @@ export function initPlayer(section, stage) {
     ensureAudioGraph();
 
     try {
-      const blob = await fetchBlob(`/audio/${song.id}/`, (p) => my === token && setLoading(p));
+      const blob = await fetchBlob(song.src, (p) => my === token && setLoading(p));
       if (my !== token) return;
       let bpm = song.bpm || +storage.get(`rubiq:bpm:${song.id}`);
       if (!bpm) {

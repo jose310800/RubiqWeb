@@ -23,6 +23,10 @@ def _clean_title(filename):
     return re.sub(r"^\s*\d+\s*[-._)]\s*", "", stem).strip() or stem
 
 
+def audio_ext(filename):
+    return os.path.splitext(filename)[1].lstrip(".").lower() or "mp3"
+
+
 def index(request):
     error = None
     try:
@@ -38,6 +42,8 @@ def index(request):
         songs.append({
             "n": number,
             "id": f["id"],
+            # Relativa a la página: vale en local ("/") y en GitHub Pages ("/RubiqWeb/").
+            "src": f"audio/{f['id']}.{audio_ext(f['name'])}",
             "title": m.get("title") or title,
             "style": m.get("style"),
             "face_color": m.get("face_color"),
@@ -63,7 +69,7 @@ def index(request):
     })
 
 
-def audio(request, file_id):
+def audio(request, file_id, ext=None):
     try:
         allowed = {f["id"]: f["name"] for f in drive.list_audio()}
     except drive.DriveError:

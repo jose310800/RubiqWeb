@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .cache/
 staticfiles/
+dist/
 RUBIQ_CONTEXT.md
 
 # --- Plantilla Python de GitHub ---

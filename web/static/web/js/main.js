@@ -3,6 +3,10 @@ import { initRipples } from './ripples.js';
 import { initStage } from './stage.js';
 import { initPlayer } from './player.js';
 
+// ?logo=vintage|futurista también en la versión estática.
+const logo = new URLSearchParams(location.search).get('logo');
+if (logo === 'vintage' || logo === 'futurista') document.body.dataset.logo = logo;
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ripples = initRipples(document.getElementById('ripples'), reducedMotion);
