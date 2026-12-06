@@ -1,0 +1,195 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rubiq</title>
+  <meta name="description" content="Rubiq. Un solo origen, muchas caras.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-weight='800' font-size='24' text-anchor='middle' fill='%23F2F0EB'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,800;1,400;1,600&family=Orbitron:wght@800&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="{% static 'web/css/main.css' %}">
+</head>
+<body data-logo="{{ logo_variant }}">
+
+  <!-- Capas fijas: cielo (WebGL), paraje desolado, agua del cursor, grano de película -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="land" aria-hidden="true">
+    <svg class="land__ridges" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path class="land__far" d="M0 240 L0 110 C160 92 260 70 400 84 C540 98 620 60 760 66 C900 72 1000 40 1160 58 C1280 72 1380 64 1440 70 L1440 240 Z"/>
+      <path class="land__near" d="M0 240 L0 150 C120 140 200 120 320 128 C440 136 520 160 640 132 C700 118 740 100 780 96 L900 96 C960 100 1020 130 1120 138 C1240 146 1340 120 1440 126 L1440 240 Z"/>
+    </svg>
+    <svg class="land__figure" viewBox="0 0 40 100">
+      <circle cx="20" cy="10" r="6.5"/>
+      <path d="M14 18 Q20 15 26 18 L29 50 L31 72 L25 72 L24 96 L21 96 L20.5 74 L19.5 74 L19 96 L16 96 L15 72 L9 72 L11 50 Z"/>
+      <path class="land__scarf" d="M24 20 Q32 22 38 19 Q32 25 25 24 Z"/>
+    </svg>
+  </div>
+  <canvas id="ripples" aria-hidden="true"></canvas>
+  <div class="film" aria-hidden="true"></div>
+
+  <main>
+    <!-- I · Alba -->
+    <section id="alba" class="hero" data-phase="0">
+      <h1 class="logo" aria-label="Rubiq">
+        <span class="logo__R">R</span><span class="logo__u">u</span><span class="logo__b">b</span><span class="logo__i">i</span><span class="logo__q">q</span>
+      </h1>
+      <p class="hero__line">Un solo origen. Muchas caras.</p>
+      <a class="hero__cue" href="#ocaso"><span>Desciende hacia el ocaso</span><i></i></a>
+    </section>
+
+    <!-- Mediodía: el sol oscuro cruza el cielo -->
+    <section class="day" data-phase="0.2" aria-label="Travesía">
+      <p class="day__line reveal">Una figura sola.</p>
+      <p class="day__line reveal">Un paraje vacío.</p>
+      <p class="day__line reveal">Y una voz que no se parece a nada más.</p>
+    </section>
+
+    <!-- II · Ocaso -->
+    <section id="ocaso" class="about">
+      <header class="chapter reveal">
+        <span class="chapter__num">II</span>
+        <span class="chapter__name">Ocaso</span>
+      </header>
+      <h2 class="about__title reveal" data-phase="0.4">Música que ya conocías,<br><em>aunque nunca la hubieras oído.</em></h2>
+      <p class="about__lead reveal">
+        Rubiq es un solo origen con muchas caras. Cada canción gira hacia un color distinto
+        —del synth pop al metal atmosférico, del blues al rock de estadio— pero todas nacen
+        del mismo lugar, de las mismas manos y de la misma voz: a veces rota, a veces desnuda.
+      </p>
+
+      <ol class="faces">
+        <li class="face reveal" style="--face: var(--ultravioleta)">
+          <h3>Atmósfera</h3>
+          <p>Canciones que respiran y cambian de forma por dentro, como un clima que se mueve mientras lo atraviesas. Empiezan en un lugar y te dejan en otro.</p>
+        </li>
+        <li class="face reveal" style="--face: var(--artico)">
+          <h3>Pulso</h3>
+          <p>Un ritmo nocturno que entra al cuerpo antes que a la cabeza. Groove para cruzar de noche una ciudad que no duerme.</p>
+        </li>
+        <li class="face reveal" style="--face: var(--cian)">
+          <h3>Horizonte</h3>
+          <p>El futuro como paisaje: frío, enorme, iluminado por señales lejanas. Ciencia ficción que se siente como un recuerdo.</p>
+        </li>
+        <li class="face reveal" style="--face: var(--lima)">
+          <h3>Riff</h3>
+          <p>Guitarras que empujan como un motor encendido. Energía que no pide permiso y que te obliga a subir el volumen.</p>
+        </li>
+        <li class="face reveal" style="--face: var(--cromo)">
+          <h3>Desgaste</h3>
+          <p>La elegancia de lo antiguo que todavía funciona. Polvo, cromo y una figura sola caminando por un paraje que nadie más pisa.</p>
+        </li>
+        <li class="face reveal" style="--face: var(--candy)">
+          <h3>Peso</h3>
+          <p>El golpe crudo de un garaje que suena a estadio. Una montaña que se viene abajo y te deja de pie entre los escombros.</p>
+        </li>
+      </ol>
+
+      <div class="about__body" data-phase="0.5">
+        <p class="reveal">
+          Habla de lo que se extraña, de lo que no es justo, de historias que nunca pasaron
+          y de futuros oscuros que estamos construyendo hoy, decisión a decisión.
+        </p>
+        <p class="reveal">
+          Es para quien siente su vida incompleta por la rutina y aun así se levanta cada día
+          con la mejor actitud. Para que se sienta entendido. Para rascar esa comezón que lleva
+          años ahí. Para que salga a decir lo suyo.
+        </p>
+        <p class="about__sign reveal">No hace falta presentación. Tú ya sabes de qué va esto.</p>
+      </div>
+    </section>
+
+    <!-- III · Medianoche: reproductor -->
+    <section id="medianoche" class="player">
+      <header class="chapter reveal">
+        <span class="chapter__num">III</span>
+        <span class="chapter__name">Medianoche</span>
+      </header>
+      <h2 class="player__title reveal">
+        Las caras
+        <small>{{ song_count }} {% if song_count == 1 %}cara encontrada{% else %}caras encontradas{% endif %}</small>
+      </h2>
+
+      <div class="stage reveal" id="stage" data-phase="0.7">
+        <canvas class="stage__gl" aria-hidden="true"></canvas>
+        <canvas class="stage__fx" aria-hidden="true"></canvas>
+        <div class="stage__hud">
+          <p class="stage__index" data-hud="index">{% if song_count %}— / {{ song_count|stringformat:"02d" }}{% else %}— / —{% endif %}</p>
+          <p class="stage__now" data-hud="title">{% if song_count %}Elige una cara{% else %}Silencio{% endif %}</p>
+          <p class="stage__scene" data-hud="scene">Entre estrellas · en espera</p>
+        </div>
+        {% if song_count %}
+        <button class="stage__play" type="button" data-action="toggle" aria-label="Reproducir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        {% endif %}
+        <div class="stage__loading" data-hud="loading" hidden><span></span></div>
+      </div>
+
+      {% if song_count %}
+      <div class="controls">
+        <button type="button" data-action="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button type="button" data-action="toggle" class="controls__toggle" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <button type="button" data-action="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <span class="controls__time" data-hud="time">0:00</span>
+        <input class="controls__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Posición" data-hud="seek">
+        <span class="controls__time" data-hud="duration">0:00</span>
+        <input class="controls__vol" type="range" min="0" max="1" value="0.9" step="0.01" aria-label="Volumen" data-hud="volume">
+      </div>
+
+      <ol class="rail">
+        {% for song in songs %}
+        <li>
+          <button type="button" class="track" data-index="{{ forloop.counter0 }}"{% if song.face_color %} style="--face: {{ song.face_color }}"{% endif %}>
+            <span class="track__n">{{ song.n|stringformat:"02d" }}</span>
+            <span class="track__title">{{ song.title }}</span>
+            <span class="track__meta" data-bpm-for="{{ song.id }}">{{ song.style|default:"" }}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="player__empty">
+        Las caras aún no han salido a la luz.
+        {% if not drive_configured %}<br><small>Configura <code>DRIVE_FOLDER_URL</code> en <code>.env</code>.</small>{% endif %}
+        {% if drive_error %}<br><small>{{ drive_error }}</small>{% endif %}
+      </p>
+      {% endif %}
+
+      <p class="legend reveal">
+        <span><i style="--face: var(--artico)"></i>Lenta — el mar a medianoche</span>
+        <span><i style="--face: var(--ultravioleta)"></i>Media — entre estrellas y nebulosas</span>
+        <span><i style="--face: var(--candy)"></i>Rápida — el desierto y sus oasis</span>
+      </p>
+      <audio id="audio" preload="none"></audio>
+    </section>
+
+    <!-- IV · Alba de nuevo -->
+    <section id="regreso" class="social" data-phase="1">
+      <header class="chapter reveal">
+        <span class="chapter__num">IV</span>
+        <span class="chapter__name">Alba</span>
+      </header>
+      <h2 class="social__title reveal">Sigue la señal.</h2>
+      {% if socials %}
+      <ul class="social__list">
+        {% for s in socials %}
+        <li class="reveal"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}<i>↗</i></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="social__soon reveal">Las señales se encienden pronto.</p>
+      {% endif %}
+      <footer class="footer">
+        <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Rubiq</p>
+      </footer>
+    </section>
+  </main>
+
+  {{ songs|json_script:"songs-data" }}
+  <script type="module" src="{% static 'web/js/main.js' %}"></script>
+</body>
+</html>

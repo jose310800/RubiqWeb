@@ -1,0 +1,8 @@
+[
+  {"slug": "project-alien", "title": "Project - Alien", "style": "Synth Pop / Dream Pop", "year": 2021, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}},
+  {"slug": "an-expected-journey", "title": "An Expected Journey", "style": "Punk Pop / Rock", "year": 2021, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}},
+  {"slug": "end-that-night", "title": "End That Night", "style": "Pop Rock / Dream Pop / Punk Rock", "year": 2024, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}},
+  {"slug": "the-answer", "title": "The Answer", "style": "Metal alternativo atmosférico", "year": 2025, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}},
+  {"slug": "memory-fades", "title": "Memory Fades", "style": "Blues Rock / Power Ballad", "year": 2026, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}},
+  {"slug": "life-into-coal", "title": "Life Into Coal", "style": "Stadium Rock / Garage Rock", "year": 2026, "language": "en", "face_color": null, "bpm": null, "description": null, "cover": null, "release_date": null, "links": {}}
+]
